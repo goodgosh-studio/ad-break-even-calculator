@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ad Break-Even Calculator</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon48.png" width="38" height="38" alt="">
+      <div>
+        <h1>Ad Break-Even Calculator</h1>
+        <p>Find the most you can spend to win a first order.</p>
+      </div>
+    </header>
+
+    <form autocomplete="off" aria-label="Order figures">
+      <div class="fields">
+        <div>
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="GBP">GBP (£)</option>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="CAD">CAD ($)</option>
+            <option value="AUD">AUD ($)</option>
+          </select>
+        </div>
+        <div>
+          <label for="revenue">Net revenue per order</label>
+          <input id="revenue" type="number" inputmode="decimal" min="0.01" max="999999999.99" step="0.01" aria-describedby="revenue-help" required>
+          <small id="revenue-help">After tax, discounts and refunds.</small>
+        </div>
+        <div>
+          <label for="costs">Variable costs per order</label>
+          <input id="costs" type="number" inputmode="decimal" min="0" max="999999999.99" step="0.01" aria-describedby="costs-help" required>
+          <small id="costs-help">Product, fulfilment, shipping, fees.</small>
+        </div>
+        <div>
+          <label for="profit">Profit to keep <span>(optional)</span></label>
+          <input id="profit" type="number" inputmode="decimal" min="0" max="999999999.99" step="0.01" aria-describedby="profit-help">
+          <small id="profit-help">After ads, before overheads.</small>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit">Calculate</button>
+        <button type="button" id="example">Use example</button>
+      </div>
+    </form>
+
+    <section class="results" aria-labelledby="results-title" aria-live="polite" aria-atomic="true">
+      <h2 id="results-title">Your break-even numbers</h2>
+      <dl>
+        <div><dt>Break-even CPA</dt><dd id="break-even-cpa">—</dd></div>
+        <div><dt>Break-even ROAS</dt><dd id="break-even-roas">—</dd></div>
+      </dl>
+      <p id="status">Enter your order figures or try the example.</p>
+      <section id="target" hidden>
+        <h3>With your profit target</h3>
+        <dl>
+          <div><dt>Target CPA</dt><dd id="target-cpa">—</dd></div>
+          <div><dt>Target ROAS</dt><dd id="target-roas">—</dd></div>
+        </dl>
+        <p id="target-status" hidden></p>
+      </section>
+    </section>
+
+    <footer>CPA is cost per acquisition. ROAS is return on ad spend. Results cover the first order before fixed overheads.</footer>
+  </main>
+</body>
+</html>
