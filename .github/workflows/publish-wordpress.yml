@@ -1,0 +1,66 @@
+name: Publish WordPress plugin 1.0.0
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-plugin-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'goodgosh-studio/ad-break-even-calculator' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Subversion
+        run: |
+          if ! command -v svn > /dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y subversion
+          fi
+
+      - name: Release version 1.0.0 on WordPress.org
+        env:
+          WORDPRESS_SVN_PASSWORD: ${{ secrets.GOOD_GOSH_WORDPRESS_SVN_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${WORDPRESS_SVN_PASSWORD:?Add the GOOD_GOSH_WORDPRESS_SVN_PASSWORD repository secret.}"
+
+          plugin_dir="wordpress/good-gosh-ad-break-even-calculator"
+          php -l "$plugin_dir/good-gosh-ad-break-even-calculator.php"
+          node --check "$plugin_dir/assets/calculator.js"
+
+          svn_url="https://plugins.svn.wordpress.org/good-gosh-ad-break-even-calculator/"
+          svn_dir="$(mktemp -d)"
+          trap 'rm -rf "$svn_dir"' EXIT
+          svn checkout --non-interactive --no-auth-cache "$svn_url" "$svn_dir"
+
+          release_tag="$svn_dir/tags/1.0.0"
+          if [[ -d "$release_tag" ]]; then
+            diff -qr "$plugin_dir" "$release_tag"
+            echo "Version 1.0.0 already exists in WordPress.org SVN."
+            exit 0
+          fi
+
+          if [[ -n "$(ls -A "$svn_dir/trunk")" ]]; then
+            diff -qr "$plugin_dir" "$svn_dir/trunk"
+          else
+            cp -R "$plugin_dir/." "$svn_dir/trunk/"
+            svn add "$svn_dir/trunk/"*
+          fi
+
+          svn copy "$svn_dir/trunk" "$release_tag"
+          diff -qr "$plugin_dir" "$release_tag"
+          printf '%s\n' "$WORDPRESS_SVN_PASSWORD" | svn commit \
+            --username goodgosh --password-from-stdin --non-interactive --no-auth-cache \
+            --message "Release GOOD GOSH! Ad Break-Even Calculator 1.0.0" \
+            "$svn_dir/trunk" "$release_tag"
