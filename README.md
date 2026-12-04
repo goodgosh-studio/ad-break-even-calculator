@@ -6,6 +6,12 @@ Find out how much you can spend to win a first order. Enter your net revenue and
 
 The extension works locally in your browser. It requests no browser permissions and sends no order figures over the network.
 
+## Use or install the calculator
+
+- **Web browser, no install:** [Open the calculator and download the free ad-margin worksheet](https://goodgosh.studio/ad-break-even-calculator/).
+- **Firefox:** [Install the signed add-on from Mozilla Add-ons](https://addons.mozilla.org/addon/ad-break-even-calculator/).
+- **WordPress:** [Install the WordPress plugin and add the calculator to a page](https://goodgosh.studio/ad-break-even-calculator-wordpress-guide/).
+
 ## Install from source
 
 On GitHub, select **Code**, then **Download ZIP**. Unzip the download.
