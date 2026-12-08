@@ -1,0 +1,4 @@
+scenario,currency,orders,revenue,product_cost,outbound,fees,return_rate,return_handling,recovered,actual_cpa
+Base case,GBP,100,60,18,5,2,0.10,4,12,27
+Higher returns,GBP,100,60,18,5,2,0.20,4,12,27
+Full refunds,GBP,100,60,18,5,2,1.0,4,12,27
